@@ -1,0 +1,40 @@
+#include "Drawing.h"
+
+LPCSTR Drawing::lpWindowName = "D3D9 Overlay ImGui";
+ImVec2 Drawing::vWindowSize = { 350, 75 };
+ImGuiWindowFlags Drawing::WindowFlags = 0;
+bool Drawing::bDraw = true;
+LPDIRECT3DDEVICE9 Drawing::pD3DDevice = nullptr;
+
+/**
+	@brief : function that check if the menu is drawed.
+	@retval : true if the function is drawed else false.
+**/
+bool Drawing::isActive()
+{
+	return bDraw == true;
+}
+
+/**
+	@brief : Function that draw the ImGui menu.
+**/
+void Drawing::Draw()
+{
+
+	if (isActive())
+	{
+		// Basic ImGui menu.
+		ImGui::SetNextWindowSize(vWindowSize, ImGuiCond_Once);
+		ImGui::SetNextWindowBgAlpha(1.0f);
+		ImGui::Begin(lpWindowName, &bDraw, WindowFlags);
+		{
+
+			ImGui::Text("Create your own menu.");
+
+			ImGui::Text("Application average %.3f ms/frame (%.1f FPS)", 1000.0f / ImGui::GetIO().Framerate, ImGui::GetIO().Framerate);
+		}
+		ImGui::End();
+	}
+	if (GetAsyncKeyState(VK_INSERT) & 1)
+		bDraw = !bDraw;
+}

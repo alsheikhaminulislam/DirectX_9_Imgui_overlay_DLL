@@ -1,0 +1,22 @@
+#ifndef PCH_H
+#define PCH_H
+
+#include <Windows.h>
+#include <dwmapi.h>
+#include <d3dcompiler.h>
+#include <DirectXMath.h>
+#include <tchar.h>
+#include <vector>
+#include <TlHelp32.h>
+#include "d3d9.h"  
+#include "ImGui/imgui.h"
+#include "ImGui/imgui_impl_dx9.h"
+#include "ImGui/imgui_impl_win32.h" 
+#include <dxgi.h>
+#include <iostream>
+#include <fstream>
+#include <psapi.h>
+#include <dwmapi.h> 
+#include <windef.h>
+#include <string>
+#endif
